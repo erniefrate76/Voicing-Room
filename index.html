@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13191d">
+<meta name="description" content="Build guitar chord progressions, hear substitutions, and practice at your own tempo.">
+<title>Voicing Room</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top"><div class="shell top-inner">
+<a class="wordmark" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Voicing Room</a>
+<nav aria-label="Workspace"><button type="button" class="mode" data-mode="explore" aria-pressed="true">Explore</button><button type="button" class="mode" data-mode="practice" aria-pressed="false">Practice</button></nav>
+<span class="tuning">Standard tuning <b>E A D G B E</b></span>
+</div></header>
+<main class="shell">
+<div class="intro"><div><h1 id="heading">Progression workspace</h1><p id="intro">Build a progression, change one chord, and hear what it does.</p></div>
+<label id="key-control" class="select-label">Key <select id="key" aria-label="Major key"></select></label></div>
+<section class="panel progression" aria-labelledby="progression-heading">
+<div class="panel-header"><div><h2 id="progression-heading">Progression</h2><p id="progression-info">Select a bar to edit its chord.</p></div><div class="versions" aria-label="Playback version"><button id="original" data-version="original" aria-pressed="true">Original</button><button id="variation" data-version="variation" aria-pressed="false" disabled>Variation</button></div></div>
+<div id="timeline" class="timeline" aria-label="Progression bars"></div>
+<div class="transport">
+<button type="button" id="play" class="primary"><span aria-hidden="true">▶︎</span> Play</button>
+<button type="button" id="reset-play" title="Stop and return to the start of the range">Stop</button>
+<label class="tempo">Tempo <input id="tempo" type="range" min="40" max="180" value="84" aria-label="Tempo in beats per minute"><output id="bpm" for="tempo">84 BPM</output></label>
+<label class="check"><input id="loop" type="checkbox" checked> Loop</label>
+<label class="check"><input id="count" type="checkbox" checked> Count-in</label>
+<label class="select-label practice-range">Play bars <select id="range"><option value="0:3">All four</option></select></label>
+</div>
+<p id="status" class="sr" role="status"></p>
+</section>
+<section id="string-lesson" class="panel string-lesson" aria-labelledby="string-heading" hidden>
+<div class="panel-header"><div><h2 id="string-heading">Follow One String</h2><p>On the G string, A falls to A♭ as F becomes Fm, then falls to G over C.</p></div></div>
+<div class="string-controls">
+<div id="string-notes" class="string-notes" aria-label="Notes on the G string"></div>
+<button type="button" id="hear-line">Hear the line</button>
+<button type="button" id="hear-line-chords">Hear with chords</button>
+</div>
+</section>
+<div class="workbench">
+<section class="panel editor" aria-labelledby="editor-heading">
+<div class="panel-header"><div><h2 id="editor-heading">Chord Map</h2><p id="bar-label"></p></div>
+<div class="versions" aria-label="Chord editor"><button type="button" id="show-map" aria-pressed="true">Map</button><button type="button" id="show-palette" aria-pressed="false">Palette</button></div></div>
+<div id="map-panel">
+<p class="map-help">Tap a chord to hear it, or tap a line to hear the change.</p>
+<div class="chord-map" id="chord-map"></div>
+<div class="map-footer"><p id="map-detail" aria-live="polite"></p><button id="apply-map" type="button" class="primary" disabled>Use in variation</button></div>
+</div>
+<div id="palette-panel" hidden><div id="palette" class="palette"></div><div id="suggestions" class="suggestions"></div></div>
+</section>
+<section class="panel fret-panel" aria-labelledby="shape-heading">
+<div class="panel-header"><div><h2 id="shape-heading">Guitar shape</h2><p id="shape-type"></p></div><button type="button" id="listen">Hear chord</button></div>
+<label class="select-label shape-label">Show <select id="shape-labels"><option value="frets">Frets</option><option value="notes">Notes</option><option value="intervals">Intervals</option></select></label>
+<div class="shapes"><div id="shape" class="shape"></div><div id="next-shape" class="shape" hidden></div></div>
+<p id="next-chord" class="next-chord"></p>
+</section>
+</div>
+<section class="lessons" aria-labelledby="lesson-heading">
+<h2 id="lesson-heading">Guided exercises</h2>
+<div class="lesson-grid">
+<button class="lesson" data-lesson="string"><strong>Follow One String</strong><span>Play three chords and follow a single note down the G string.</span></button>
+<button class="lesson" data-lesson="borrowed"><strong>Borrow from minor</strong><span>Hear how a minor iv changes a major progression.</span></button>
+<button class="lesson" data-lesson="dominant"><strong>Lead into the V</strong><span>Hear how a secondary dominant pulls toward the next chord.</span></button>
+</div>
+</section>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
